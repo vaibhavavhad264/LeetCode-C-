@@ -4,7 +4,7 @@ public:
         int n = s.size();
         vector<int> diff(n+1, 0);
 
-        for(auto shift : shifts){
+        for(auto& shift : shifts){
             int start = shift[0];
             int end = shift[1];
             int change = (shift[2] == 1) ? 1 : -1;;
