@@ -9,15 +9,14 @@
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
-        // Start a slow and fast pointer
-        ListNode* slowPtr = head;
-        ListNode* fastPtr = head;
+        // Define slow and fast pointer
 
-        while(slowPtr != nullptr && fastPtr != nullptr && fastPtr -> next != nullptr){
-            fastPtr = fastPtr -> next -> next;
-            slowPtr = slowPtr -> next;
-
-            if(fastPtr == slowPtr) return true;
+        ListNode* sptr = head;
+        ListNode* fptr = head;
+        while(sptr != NULL && fptr != NULL && fptr -> next != NULL){
+            fptr = fptr -> next -> next;
+            sptr = sptr -> next;
+            if(fptr == sptr) return true;
         }
         return false;
     }
