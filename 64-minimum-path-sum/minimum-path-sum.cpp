@@ -16,7 +16,7 @@ public:
                 else if(j > 0) dp[i][j] += dp[i][j-1];
             }
         }
-        return dp[dp.size() - 1][dp[0].size() - 1];
+        return dp[rows - 1][cols - 1];
 
     }
 };
