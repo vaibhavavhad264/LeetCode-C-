@@ -2,14 +2,14 @@ class Solution {
 public:
     vector<vector<int>> merge(vector<vector<int>>& intervals) {
         sort(intervals.begin(), intervals.end());
-        vector<vector<int>> result;
+        vector<vector<int>> res;
         for (auto& interval : intervals) {
-            if (result.empty() || interval[0] > result.back()[1]) {
-                result.push_back(interval);
+            if (res.empty() || interval[0] > res.back()[1]) {
+                res.push_back(interval);
             } else {
-                result.back()[1] = max(result.back()[1], interval[1]);
+                res.back()[1] = max(res.back()[1], interval[1]);
             }
         }
-        return result;
+        return res;
     }
 };
